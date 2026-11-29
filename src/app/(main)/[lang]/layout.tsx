@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../../globals.css";
+import "../main-theme.css";
 import { isMainLocale, localeLabels, mainLocales } from "@/config/i18n";
 import { getMainDict } from "@/config/main-i18n";
 import { getProfile } from "@/config/profile";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
   return mainLocales.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#06200f" };
+export const viewport: Viewport = { themeColor: "#0B1F14" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;

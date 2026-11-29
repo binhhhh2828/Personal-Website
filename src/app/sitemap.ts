@@ -8,7 +8,7 @@ import { getJournal } from "@/lib/content/journal";
  * each listing its other-language twin. IELTS has its own: see app/ielts/sitemap.ts.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/about", "/projects", "/journal", "/gallery"].flatMap((path) =>
+  const pages = ["/", "/about", "/draw-my-life", "/projects", "/journal", "/gallery"].flatMap((path) =>
     mainLocales.map((lang) => ({
       url: mainAbsolute(mainPath(lang, path)),
       priority: path === "/" ? 1 : 0.7,
