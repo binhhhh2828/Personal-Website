@@ -1,11 +1,8 @@
 import { Geist_Mono, Inter, Playfair_Display } from "next/font/google";
 
 /**
- * Apple design system (docs/apple.DESIGN.md) specifies SF Pro Display / SF Pro Text.
- * SF Pro cannot be self-hosted on the web (licence), so the font stack in globals.css is:
- *   SF Pro (system font on Apple devices)  →  Inter with optical sizing (everyone else)
- * Inter's `opsz` axis gives display-cut letterforms at large sizes, close to SF Pro Display.
- * Both cover Vietnamese.
+ * Inter with optical sizing leads the text and display stacks on every platform.
+ * SF Pro remains a system fallback on Apple devices. Both cover Vietnamese.
  */
 const inter = Inter({
   subsets: ["latin", "latin-ext", "vietnamese"],
@@ -14,7 +11,7 @@ const inter = Inter({
   display: "swap",
 });
 
-/** Editorial serif for large headings ("forest night" theme). Covers Vietnamese. */
+/** Editorial serif for large headings, including Vietnamese. */
 const serif = Playfair_Display({
   subsets: ["latin", "latin-ext", "vietnamese"],
   weight: ["500", "600", "700"],

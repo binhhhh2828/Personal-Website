@@ -64,9 +64,9 @@
   --color-lime-glow: var(--lime-glow);
 
   /* CJK fallbacks come after the Latin faces, so Chinese text uses a native Chinese font. */
-  --font-sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, var(--font-inter-face), "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+  --font-sans: var(--font-inter-face), "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
     system-ui, sans-serif;
-  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-inter-face), "Segoe UI",
+  --font-display: var(--font-inter-face), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
   --font-serif: var(--font-serif-face), "Songti SC", "Noto Serif SC", "SimSun", Georgia, serif;
@@ -114,7 +114,7 @@
   /* Hero: 34 → 44 → 52. Kept below Display XL so it sits beside a photo, not over the page. */
   .t-hero {
     font-family: var(--font-serif);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 34px;
     line-height: 1.12;
     letter-spacing: 0;
@@ -124,7 +124,7 @@
   /* Page headline: Display XS 40 → Display SM 48 → Display MD 56 */
   .t-display {
     font-family: var(--font-serif);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 40px;
     line-height: 1.1;
     letter-spacing: 0;
@@ -134,7 +134,7 @@
   /* Section heading: Heading XL 32 → Display XS 40 → Display SM 48 */
   .t-headline {
     font-family: var(--font-serif);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 32px;
     line-height: 1.13;
     letter-spacing: 0.004em;
@@ -174,6 +174,9 @@
       line-height: 1.08;
       letter-spacing: -0.003em;
     }
+  }
+  :is(.t-hero, .t-display, .t-headline):lang(vi) {
+    line-height: 1.2;
   }
   /* Intro / lede: Heading LG 21 → 28 (weight 400) */
   .t-lede {
@@ -1189,7 +1192,6 @@
 .t-display,
 .t-headline {
   letter-spacing: -0.012em;
-  font-weight: 600;
 }
 .serif-italic {
   font-family: var(--font-serif);

@@ -58,6 +58,7 @@ html:has([data-personal-site]) {
 }
 
 [data-forest-home] .night.aurora::before {
+  inset-inline: 0;
   background:
     radial-gradient(64% 80% at 85% 48%, #1B4B50 0%, transparent 75%),
     radial-gradient(34% 50% at 22% 56%, #E8C79A14, transparent 75%);
