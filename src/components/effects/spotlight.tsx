@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Cursor spotlight: a soft green glow that follows the pointer across its parent.
+ * Cursor spotlight: a soft glow that follows the pointer across its parent.
  * Drop it as the first child of any `relative` element; it is purely decorative.
  */
-export function Spotlight({ color = "rgba(57, 181, 74, 0.22)", size = 520 }: { color?: string; size?: number }) {
+export function Spotlight({ color = "color-mix(in srgb, var(--leaf) 22%, transparent)", size = 520 }: { color?: string; size?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

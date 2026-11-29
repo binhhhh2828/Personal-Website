@@ -83,12 +83,13 @@ export function ScratchReveal({
       ctx.globalCompositeOperation = "source-over";
       const { w, h } = size;
 
-      // Foil: deep forest → mint, with a soft diagonal sheen and a fine grain.
+      // Match the CSS foil shown before hydration.
+      const foil = getComputedStyle(root);
       const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, "#0f8a3c");
-      g.addColorStop(0.4, "#39b54a");
-      g.addColorStop(0.65, "#a8d94f");
-      g.addColorStop(1, "#22a045");
+      g.addColorStop(0, foil.getPropertyValue("--scratch-start").trim());
+      g.addColorStop(0.4, foil.getPropertyValue("--scratch-middle").trim());
+      g.addColorStop(0.65, foil.getPropertyValue("--scratch-highlight").trim());
+      g.addColorStop(1, foil.getPropertyValue("--scratch-end").trim());
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
       const sheen = ctx.createLinearGradient(0, h, w, 0);

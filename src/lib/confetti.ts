@@ -1,5 +1,5 @@
 /**
- * Tiny dependency-free confetti burst (green palette) on a temporary full-screen canvas.
+ * Tiny dependency-free confetti burst on a temporary full-screen canvas.
  * Does nothing under prefers-reduced-motion.
  */
 export function confetti({ count = 140, origin = { x: 0.5, y: 0.35 } } = {}) {
@@ -17,7 +17,7 @@ export function confetti({ count = 140, origin = { x: 0.5, y: 0.35 } } = {}) {
   canvas.height = H * dpr;
   ctx.scale(dpr, dpr);
 
-  const colors = ["#8cc63f", "#39b54a", "#22a045", "#0f8a3c", "#c5e86c", "#ffffff"];
+  const colors = ["#E8C79A", "#F0D4AE", "#1B4B50", "#3F7378", "#A2CBC6", "#FFFFFF"];
   const parts = Array.from({ length: count }, () => {
     const angle = Math.random() * Math.PI * 2;
     const speed = 4 + Math.random() * 9;
