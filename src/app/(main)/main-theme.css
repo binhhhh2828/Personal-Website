@@ -1,25 +1,25 @@
 /* The home and notebook share the same shell. Its background carries the page turn. */
 :is(html, body):has([data-forest-home]) {
   color-scheme: dark;
-  --canvas: #0B1F14;
-  --surface: #12301E;
-  --surface-raised: #193A26;
-  --ink: #EEF3E6;
-  --body: #EEF3E6;
-  --muted: #8FA593;
-  --faint: #8FA593;
-  --hairline: #2D4837;
-  --primary: #A8D84E;
-  --primary-hover: #B7E269;
-  --accent: #A8D84E;
-  --link: #A8D84E;
-  --badge: #A8D84E;
-  --lime-glow: #A8D84E;
-  --lime: #A8D84E;
-  --green: #A8D84E;
-  --black: #0B1F14;
-  --on-black: #EEF3E6;
-  --on-black-muted: #8FA593;
+  --canvas: #07191C;
+  --surface: #0E2A2E;
+  --surface-raised: #143439;
+  --ink: #E9F3F0;
+  --body: #E9F3F0;
+  --muted: #8DAAA6;
+  --faint: #8DAAA6;
+  --hairline: #23484D;
+  --primary: #E8C79A;
+  --primary-hover: #F0D4AE;
+  --accent: #E8C79A;
+  --link: #E8C79A;
+  --badge: #E8C79A;
+  --lime-glow: #E8C79A;
+  --lime: #E8C79A;
+  --green: #E8C79A;
+  --black: #07191C;
+  --on-black: #E9F3F0;
+  --on-black-muted: #8DAAA6;
 }
 
 [data-forest-home] :is(.night, .night-both) {
@@ -28,8 +28,8 @@
 
 [data-forest-home] .night.aurora::before {
   background:
-    radial-gradient(64% 80% at 85% 48%, #254631 0%, transparent 75%),
-    radial-gradient(34% 50% at 22% 56%, #a8d84e12, transparent 75%);
+    radial-gradient(64% 80% at 85% 48%, #1B4B50 0%, transparent 75%),
+    radial-gradient(34% 50% at 22% 56%, #E8C79A14, transparent 75%);
 }
 
 [data-forest-home] .split-hero .photo-img {
@@ -41,7 +41,7 @@
   inset: 0;
   content: "";
   pointer-events: none;
-  background: #1F4D33;
+  background: #1B4B50;
   mix-blend-mode: soft-light;
   opacity: 0.35;
 }
@@ -64,7 +64,7 @@
 }
 
 [data-forest-home] .timeline-panel {
-  border-inline-start: 2px solid #E3B65B;
+  border-inline-start: 2px solid var(--accent);
 }
 
 :is(html, body):has([data-sketchbook]) {
@@ -74,8 +74,8 @@
   --body: #211E1B;
   --muted: #5E564C;
   --hairline: #D8CDB8;
-  --primary: #1F4D33;
-  --link: #1F4D33;
+  --primary: #1D4A4F;
+  --link: #1D4A4F;
   --nav: rgb(243 238 228 / 80%);
 }
 
