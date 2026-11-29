@@ -29,7 +29,7 @@
   --on-black: #f1f9ec;
   --on-black-muted: #a6bd9c;
 
-  --nav: rgba(6, 32, 15, 0.82);
+  --nav: rgb(11 31 20 / 80%);
 }
 
 @theme inline {

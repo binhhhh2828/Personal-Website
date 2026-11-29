@@ -1,0 +1,114 @@
+/* The home and notebook share the same shell. Its background carries the page turn. */
+:is(html, body):has([data-forest-home]) {
+  color-scheme: dark;
+  --canvas: #0B1F14;
+  --surface: #12301E;
+  --surface-raised: #193A26;
+  --ink: #EEF3E6;
+  --body: #EEF3E6;
+  --muted: #8FA593;
+  --faint: #8FA593;
+  --hairline: #2D4837;
+  --primary: #A8D84E;
+  --primary-hover: #B7E269;
+  --accent: #A8D84E;
+  --link: #A8D84E;
+  --badge: #A8D84E;
+  --lime-glow: #A8D84E;
+  --lime: #A8D84E;
+  --green: #A8D84E;
+  --black: #0B1F14;
+  --on-black: #EEF3E6;
+  --on-black-muted: #8FA593;
+}
+
+[data-forest-home] :is(.night, .night-both) {
+  background: var(--canvas);
+}
+
+[data-forest-home] .night.aurora::before {
+  background:
+    radial-gradient(64% 80% at 85% 48%, #254631 0%, transparent 75%),
+    radial-gradient(34% 50% at 22% 56%, #a8d84e12, transparent 75%);
+}
+
+[data-forest-home] .split-hero .photo-img {
+  filter: brightness(1.15) saturate(0.72);
+}
+
+[data-forest-home] .split-hero .split-media-inner::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: #1F4D33;
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+[data-forest-home] :is(.btn-primary, .btn-outline:hover) {
+  color: var(--canvas);
+}
+
+[data-forest-home] .link:hover {
+  color: var(--ink);
+}
+
+[data-forest-home] :is(.night, .night-both) .text-fresh {
+  background: none;
+  color: var(--lime-glow);
+}
+
+[data-forest-home] :is(.flip-front, .polaroid, .polaroid-board) {
+  background: var(--surface);
+}
+
+[data-forest-home] .timeline-panel {
+  border-inline-start: 2px solid #E3B65B;
+}
+
+:is(html, body):has([data-sketchbook]) {
+  --canvas: #F3EEE4;
+  --surface: #E9E1D0;
+  --ink: #211E1B;
+  --body: #211E1B;
+  --muted: #5E564C;
+  --hairline: #D8CDB8;
+  --primary: #1F4D33;
+  --link: #1F4D33;
+  --nav: rgb(243 238 228 / 80%);
+}
+
+body:has([data-sketchbook]) [data-global-nav] {
+  color: var(--link);
+  box-shadow: 0 1px 0 var(--hairline);
+}
+
+body:has([data-sketchbook]) [data-global-nav] :is(a, button) {
+  color: var(--link);
+}
+
+body:has([data-sketchbook]) [data-global-nav] [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+body:has([data-sketchbook]) [data-global-nav] nav {
+  background: var(--surface);
+}
+
+body:has([data-sketchbook]) [data-global-nav] nav [aria-current] {
+  color: var(--canvas);
+  background: var(--link);
+}
+
+body:has([data-sketchbook]) [data-global-nav] .bg-black {
+  background: var(--canvas);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  [data-global-nav] {
+    transition: background-color 380ms ease, color 380ms ease;
+  }
+}

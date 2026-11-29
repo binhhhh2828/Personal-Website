@@ -46,6 +46,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const t = getMainDict(lang);
   const h = t.home;
   const profile = getProfile(lang);
+  const hasPortrait = imageExists(profile.portrait);
   const href = (path: string) => mainPath(lang, path);
   const chapters = getStoryChapters(lang);
   // Placeholder works stay out of sight for visitors until real ones are added.
@@ -55,15 +56,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const journal = getJournal().slice(0, 3);
 
   return (
-    <>
+    <div data-forest-home>
       {/* 1 · Hero — text beside a full-bleed portrait that fades into the page */}
       <Split
         hero
-        image={profile.portrait}
-        alt={`${h.portraitAlt} ${profile.name}`}
+        image={hasPortrait ? profile.portrait : "/images/about/childhood.jpg"}
+        alt={hasPortrait ? `${h.portraitAlt} ${profile.name}` : {
+          vi: "Bình lúc nhỏ, đang cười trước một chiếc tủ gỗ",
+          en: "Bình as a child, laughing in front of a wooden cabinet",
+          zh: "小时候的 Bình 在木柜前笑着",
+        }[lang]}
         label={h.portraitLabel}
         lang={lang}
         priority
+        scratch={false}
         labelledBy="hero"
         className="night aurora"
       >
@@ -78,7 +84,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             {profile.intro}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href={href("/about")} className="btn btn-primary">
+            <Link href={href("/draw-my-life")} className="btn btn-primary">
               {h.readStory}
             </Link>
             {works.length > 0 ? (
@@ -318,7 +324,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         aria-labelledby="contact-title"
         className="night-both relative pt-40 pb-36 md:pt-52 md:pb-44"
       >
-        <Spotlight color="rgba(197, 240, 74, 0.14)" size={640} />
+        <Spotlight color="rgba(168, 216, 78, 0.14)" size={640} />
         <Container className="reveal-scroll text-center">
           <p className="t-eyebrow text-badge">{h.contactEyebrow}</p>
           <h2
@@ -351,6 +357,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

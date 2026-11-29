@@ -30,6 +30,7 @@ export function globalNav(from: From, lang: MainLocale = "vi"): NavItem[] {
       : { label: "", href: mainHrefFromIelts(mainPath(lang, path)), crossSite: true };
   return [
     { ...main("/about"), label: t.about },
+    { ...main("/draw-my-life"), label: "Draw My Life" },
     ...(hasWorks(lang) ? [{ ...main("/projects"), label: t.projects }] : []),
     { ...main("/journal"), label: t.journal },
     { ...main("/gallery"), label: t.gallery },

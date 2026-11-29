@@ -8,7 +8,9 @@ import { cx } from "@/lib/format";
 
 function isActive(pathname: string, href: string) {
   if (href.startsWith("http")) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
+  // The Vietnamese route can be exposed at the root via the proxy.
+  const path = pathname.replace(/^\/vi(?=\/|$)/, "") || "/";
+  return path === href || path.startsWith(`${href}/`);
 }
 
 function NavAnchor({
@@ -54,7 +56,7 @@ export function NavLinks({
   /** Always-visible control after the links (e.g. language switcher). */
   extra?: ReactNode;
 }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const close = () => setOpen(false);

@@ -16,9 +16,9 @@ import { NavLinks } from "./nav-links";
  */
 export function GlobalNav({ from, lang, sticky }: { from: "main" | "ielts"; lang: MainLocale; sticky: boolean }) {
   const t = getMainDict(lang);
-  const brand = <span className="t-body-sm font-semibold text-white">{site.wordmark}</span>;
+  const brand = <span className="t-body-sm font-semibold">{site.wordmark}</span>;
   return (
-    <header className={cx("z-20 bg-nav backdrop-blur-xl backdrop-saturate-[1.8]", sticky ? "sticky top-0" : "relative")}>
+    <header data-global-nav className={cx("z-20 bg-nav text-white backdrop-blur-xl", sticky ? "sticky top-0" : "relative")}>
       <Container size="nav" className="relative flex h-11 items-center justify-between gap-4">
         {from === "main" ? (
           <Link href={mainPath(lang, "/")} data-brand>
