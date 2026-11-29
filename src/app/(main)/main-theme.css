@@ -1,4 +1,39 @@
-/* The home and notebook share the same shell. Its background carries the page turn. */
+/* Personal pages use a light canvas, with dark sections and controls in the sea palette. */
+html:has([data-personal-site]) {
+  --surface: #EFF6F4;
+  --surface-raised: #DBEBE8;
+  --ink: #102D30;
+  --body: #213B3E;
+  --muted: #496669;
+  --faint: #5A7375;
+  --hairline: #C8DEDA;
+  --primary: #1D4A4F;
+  --primary-hover: #163B40;
+  --accent: #E8C79A;
+  --link: #1D4A4F;
+  --badge: #1D4A4F;
+  --leaf: #A2CBC6;
+  --lime-glow: var(--accent);
+  --lime: #3F7378;
+  --green: #1B4B50;
+  --black: #07191C;
+  --on-black: #E9F3F0;
+  --on-black-muted: #8DAAA6;
+  --nav: rgb(7 25 28 / 80%);
+  --dark-control-ink: var(--black);
+  --dark-control-hover: #F0D4AE;
+  --dark-surface: #0E2A2E;
+  --dark-surface-raised: #143439;
+  --photo-surface: radial-gradient(110% 85% at 88% 8%, #A2CBC6 0, transparent 55%),
+    radial-gradient(90% 80% at 8% 100%, #D1E5E1 0, transparent 60%),
+    linear-gradient(160deg, var(--canvas), var(--surface));
+  --photo-raised: radial-gradient(110% 85% at 85% 10%, #A2CBC6, transparent 65%), var(--surface-raised);
+  --photo-dark-glow: #3F737859;
+  --photo-dark-start: #1B4B50;
+  --photo-dark-end: #0B2A2E;
+}
+
+/* The home and notebook share a shell whose background carries the page turn. */
 :is(html, body):has([data-forest-home]) {
   color-scheme: dark;
   --canvas: #07191C;
@@ -22,10 +57,6 @@
   --on-black-muted: #8DAAA6;
 }
 
-[data-forest-home] :is(.night, .night-both) {
-  background: var(--canvas);
-}
-
 [data-forest-home] .night.aurora::before {
   background:
     radial-gradient(64% 80% at 85% 48%, #1B4B50 0%, transparent 75%),
@@ -46,17 +77,12 @@
   opacity: 0.35;
 }
 
-[data-forest-home] :is(.btn-primary, .btn-outline:hover) {
+[data-forest-home] .btn-primary {
   color: var(--canvas);
 }
 
 [data-forest-home] .link:hover {
   color: var(--ink);
-}
-
-[data-forest-home] :is(.night, .night-both) .text-fresh {
-  background: none;
-  color: var(--lime-glow);
 }
 
 [data-forest-home] :is(.flip-front, .polaroid, .polaroid-board) {

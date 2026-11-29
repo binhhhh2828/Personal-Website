@@ -16,7 +16,7 @@ export function EasterEggs({ konami, logo, console: hello }: { konami: string; l
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    console.log(`%c${hello}`, "color:#22a045;font:600 14px system-ui");
+    console.log(`%c${hello}`, "color:#3F7378;font:600 14px system-ui");
 
     let pos = 0;
     const onKey = (e: KeyboardEvent) => {
@@ -59,7 +59,7 @@ export function EasterEggs({ konami, logo, console: hello }: { konami: string; l
     <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4">
       {message && (
         <p className="toast pointer-events-auto">
-          <span aria-hidden>🌿</span> {message}
+          <span aria-hidden>✦</span> {message}
           <button type="button" className="ml-3 text-on-black-muted hover:text-on-black" onClick={() => setMessage(null)} aria-label="Close">
             ✕
           </button>

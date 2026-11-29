@@ -18,7 +18,7 @@ export function generateStaticParams() {
   return mainLocales.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#0B1F14" };
+export const viewport: Viewport = { themeColor: "#07191C" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -38,7 +38,7 @@ export default async function MainLayout({ children, params }: LayoutProps<"/[la
   return (
     <Document lang={localeLabels[lang].tag} skipLabel={t.skip}>
       <GlobalNav from="main" lang={lang} sticky />
-      <main id="main" className="flex-1">
+      <main id="main" data-personal-site className="flex-1">
         {children}
       </main>
       <SiteFooter from="main" lang={lang} />

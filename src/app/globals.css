@@ -30,6 +30,17 @@
   --on-black-muted: #a6bd9c;
 
   --nav: rgb(11 31 20 / 80%);
+  --dark-control-ink: var(--ink);
+  --dark-control-hover: #d4f76d;
+  --photo-surface: radial-gradient(110% 85% at 88% 8%, #d4efb8 0, transparent 55%),
+    radial-gradient(90% 80% at 8% 100%, #e6f6d6 0, transparent 60%),
+    linear-gradient(160deg, #f7fcf2, #e8f5dc);
+  --photo-raised: radial-gradient(110% 85% at 85% 10%, #c6e8a0 0, transparent 55%),
+    radial-gradient(90% 80% at 10% 100%, #dcf0c8 0, transparent 60%),
+    linear-gradient(160deg, #f1f9e9, #dfefd0);
+  --photo-dark-glow: #39b54a59;
+  --photo-dark-start: #0e3a1c;
+  --photo-dark-end: #06200f;
 }
 
 @theme inline {
@@ -643,26 +654,20 @@
   color: transparent;
 }
 
-/* Photo frames (shown until a real photo is uploaded): soft green mesh gradients. */
+/* Photo frames shown until a real photo is uploaded. */
 .ph-surface {
-  background:
-    radial-gradient(110% 85% at 88% 8%, #d4efb8 0, transparent 55%),
-    radial-gradient(90% 80% at 8% 100%, #e6f6d6 0, transparent 60%),
-    linear-gradient(160deg, #f7fcf2, #e8f5dc);
+  background: var(--photo-surface);
 }
 .ph-raised {
-  background:
-    radial-gradient(110% 85% at 85% 10%, #c6e8a0 0, transparent 55%),
-    radial-gradient(90% 80% at 10% 100%, #dcf0c8 0, transparent 60%),
-    linear-gradient(160deg, #f1f9e9, #dfefd0);
+  background: var(--photo-raised);
 }
 .ph-dark {
   background:
-    radial-gradient(90% 80% at 80% 10%, rgba(57, 181, 74, 0.35) 0, transparent 60%),
-    linear-gradient(160deg, #0e3a1c, #06200f);
+    radial-gradient(90% 80% at 80% 10%, var(--photo-dark-glow) 0, transparent 60%),
+    linear-gradient(160deg, var(--photo-dark-start), var(--photo-dark-end));
 }
 
-/* Hero glow: green clouds behind the hero that drift slower than the page (parallax). */
+/* The hero glow drifts slower than the page. */
 .aurora {
   isolation: isolate;
 }
@@ -673,9 +678,9 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(38% 46% at 18% 34%, rgba(181, 228, 140, 0.55), transparent 70%),
-    radial-gradient(30% 40% at 46% 88%, rgba(57, 181, 74, 0.22), transparent 70%),
-    radial-gradient(26% 30% at 92% 12%, rgba(217, 249, 157, 0.28), transparent 70%);
+    radial-gradient(38% 46% at 18% 34%, color-mix(in srgb, var(--leaf) 55%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 46% 88%, var(--photo-dark-glow), transparent 70%),
+    radial-gradient(26% 30% at 92% 12%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%);
   filter: blur(12px);
   /* Fade the glow out before its box ends, so it never leaves a straight edge. */
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 55%, transparent 92%);
@@ -692,6 +697,10 @@
 
 /* ── Scratch to reveal ── */
 .scratch {
+  --scratch-start: #1B4B50;
+  --scratch-middle: #3F7378;
+  --scratch-highlight: #E8C79A;
+  --scratch-end: #3F7378;
   position: relative;
 }
 .scratch-foil {
@@ -709,7 +718,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(135deg, #0f8a3c 0, #39b54a 40%, #a8d94f 65%, #22a045 100%);
+  background: linear-gradient(135deg, var(--scratch-start), var(--scratch-middle) 40%, var(--scratch-highlight) 65%, var(--scratch-end));
   opacity: 0;
 }
 .scratch[data-state="idle"]::after {
@@ -733,7 +742,7 @@
   gap: 8px;
   padding: 9px 16px;
   border-radius: 9999px;
-  background: rgba(7, 22, 15, 0.55);
+  background: rgb(7 25 28 / 70%);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
@@ -843,17 +852,17 @@
 }
 .flip-front {
   background:
-    radial-gradient(80% 70% at 100% 0%, rgba(181, 228, 140, 0.55), transparent 60%),
+    radial-gradient(80% 70% at 100% 0%, color-mix(in srgb, var(--leaf) 30%, transparent), transparent 60%),
     var(--surface);
 }
 .flip:hover .flip-front {
   background:
-    radial-gradient(90% 80% at 100% 0%, rgba(181, 228, 140, 0.8), transparent 60%),
+    radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, var(--leaf) 45%, transparent), transparent 60%),
     var(--surface);
 }
 .flip-back {
   background:
-    radial-gradient(90% 80% at 0% 100%, rgba(57, 181, 74, 0.35), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, var(--photo-dark-glow), transparent 60%),
     var(--black);
   transform: rotateY(180deg);
 }
@@ -974,7 +983,7 @@
     height: calc(var(--rows, 1) * 24rem + 12rem);
     border-radius: 28px;
     background:
-      radial-gradient(60% 70% at 50% 40%, rgba(181, 228, 140, 0.35), transparent 70%),
+      radial-gradient(60% 70% at 50% 40%, color-mix(in srgb, var(--leaf) 35%, transparent), transparent 70%),
       var(--surface);
   }
   .polaroid {
@@ -1199,17 +1208,12 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* A dark section that fades into the white page below it (no hard edge). */
-.night {
-  position: relative;
-  color: var(--on-black);
-  background: linear-gradient(to bottom, var(--black) 0, var(--black) calc(100% - 12rem), #0f3019 calc(100% - 8.5rem), #3d7048 calc(100% - 5.5rem), #b9d8bd calc(100% - 2.5rem), var(--canvas) 100%);
-}
-/* …and one that fades in from white above and into the footer grey below. */
+/* Dark sections on the home page and in the gallery. */
+.night,
 .night-both {
   position: relative;
   color: var(--on-black);
-  background: linear-gradient(to bottom, var(--canvas) 0, #b9d8bd 2.5rem, #3d7048 5.5rem, #0f3019 8.5rem, var(--black) 12rem, var(--black) calc(100% - 12rem), #0f3019 calc(100% - 8.5rem), #3d7048 calc(100% - 5.5rem), #b9d8bd calc(100% - 2.5rem), var(--canvas) 100%);
+  background: var(--black);
 }
 .night .t-hero,
 .night .t-display,
@@ -1234,18 +1238,18 @@ body::after {
 .on-black .link {
   color: var(--lime-glow);
 }
-/* Primary buttons on dark: lime with dark text (≈14:1). */
+/* Primary buttons on dark surfaces. */
 .night .btn-primary,
 .night-both .btn-primary,
 .on-black .btn-primary {
   background: var(--lime-glow);
-  color: #0b1f10;
+  color: var(--dark-control-ink);
   font-weight: 600;
 }
 .night .btn-primary:hover,
 .night-both .btn-primary:hover,
 .on-black .btn-primary:hover {
-  background: #d4f76d;
+  background: var(--dark-control-hover);
 }
 .night .btn-outline,
 .night-both .btn-outline {
@@ -1255,7 +1259,7 @@ body::after {
 .night .btn-outline:hover,
 .night-both .btn-outline:hover {
   background: var(--on-black);
-  color: #0b1f10;
+  color: var(--dark-control-ink);
 }
 .night .btn-chip,
 .night-both .btn-chip {
@@ -1264,25 +1268,15 @@ body::after {
 }
 .night .text-fresh,
 .night-both .text-fresh {
-  background: linear-gradient(100deg, var(--lime-glow), #8cc63f 60%, #39b54a);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: var(--accent);
 }
-/* Hero glow on dark: lime and green clouds. */
-.night .aurora::before,
-.night.aurora::before {
-  background:
-    radial-gradient(38% 46% at 16% 38%, rgba(197, 240, 74, 0.16), transparent 70%),
-    radial-gradient(34% 42% at 50% 92%, rgba(57, 181, 74, 0.22), transparent 70%),
-    radial-gradient(28% 34% at 92% 10%, rgba(197, 240, 74, 0.12), transparent 70%);
-}
-/* Empty photo frames on dark: a soft green glow instead of a light card. */
+/* Match empty frames to the surrounding dark section. */
 .night .ph-surface,
 .night-both .ph-surface {
   background:
-    radial-gradient(60% 60% at 70% 40%, rgba(57, 181, 74, 0.35), transparent 70%),
-    radial-gradient(50% 50% at 30% 80%, rgba(197, 240, 74, 0.14), transparent 70%),
+    radial-gradient(60% 60% at 70% 40%, var(--photo-dark-glow), transparent 70%),
+    radial-gradient(50% 50% at 30% 80%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
     transparent;
 }
 
@@ -1290,7 +1284,7 @@ body::after {
    Gallery as a dark photo album
    ══════════════════════════════════════════════════════════════════════════ */
 .gallery-page {
-  background: linear-gradient(to bottom, var(--black) 0, var(--black) calc(100% - 12rem), #0f3019 calc(100% - 8.5rem), #3d7048 calc(100% - 5.5rem), #b9d8bd calc(100% - 2.5rem), var(--canvas) 100%);
+  background: linear-gradient(to bottom, var(--black) 0, var(--black) calc(100% - 12rem), #0B2A2E calc(100% - 8.5rem), #1B4B50 calc(100% - 5.5rem), #3F7378 calc(100% - 2.5rem), var(--canvas) 100%);
 }
 .vault-panel {
   padding: 18px 22px;
@@ -1298,7 +1292,7 @@ body::after {
   color: var(--on-black);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background:
-    radial-gradient(70% 140% at 0% 0%, rgba(197, 240, 74, 0.12), transparent 60%),
+    radial-gradient(70% 140% at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
     rgba(255, 255, 255, 0.04);
 }
 .gallery-page .vault-input {
@@ -1340,7 +1334,7 @@ body::after {
   width: 100%;
   overflow: hidden;
   border-radius: 20px;
-  background: #0d2618;
+  background: var(--dark-surface);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
 }
 .album-cover img {
@@ -1394,7 +1388,7 @@ body::after {
   width: 100%;
   overflow: hidden;
   border-radius: 14px;
-  background: #0d2618;
+  background: var(--dark-surface);
 }
 .masonry-item img {
   width: 100%;
@@ -1408,7 +1402,7 @@ body::after {
 }
 .masonry-loading {
   aspect-ratio: 4 / 5;
-  background: linear-gradient(100deg, #0d2618 30%, #15391f 50%, #0d2618 70%);
+  background: linear-gradient(100deg, var(--dark-surface) 30%, var(--dark-surface-raised) 50%, var(--dark-surface) 70%);
   background-size: 200% 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1426,7 +1420,7 @@ body::after {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 14px;
-  background: #0d2618;
+  background: var(--dark-surface);
   isolation: isolate;
 }
 .locked-layer {

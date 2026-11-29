@@ -324,7 +324,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         aria-labelledby="contact-title"
         className="night-both relative pt-40 pb-36 md:pt-52 md:pb-44"
       >
-        <Spotlight color="rgba(168, 216, 78, 0.14)" size={640} />
+        <Spotlight color="color-mix(in srgb, var(--accent) 14%, transparent)" size={640} />
         <Container className="reveal-scroll text-center">
           <p className="t-eyebrow text-badge">{h.contactEyebrow}</p>
           <h2
