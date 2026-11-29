@@ -1,46 +1,39 @@
 @import "tailwindcss";
 
-/* ──────────────────────────────────────────────────────────────────────────
-   Design tokens — Apple design system (docs/apple.DESIGN.md) structure,
-   re-tinted green: white canvas, sage-tinted surfaces, one forest-green accent,
-   deep-forest "dark" bands. No shadows. Shared by both sites.
-   ────────────────────────────────────────────────────────────────────────── */
+/* The light surface and sea-and-sand tokens shared by both sites. */
 :root {
-  --canvas: #ffffff;
-  --surface: #f4faee; /* fresh lime mist */
-  --surface-raised: #e6f4d9;
-  --ink: #0b1f10; /* headings */
-  --body: #1a2c1d; /* body copy */
-  --muted: #5a6a55; /* captions, secondary text (≈5.6:1 on white) */
-  --faint: #839179; /* placeholders, tertiary (large/meta text only) */
-  --hairline: #d5e8c8;
-
-  --primary: #108239; /* CTAs, focus ring (white text ≈4.9:1) */
-  --primary-hover: #0c7031;
-  --accent: #c5f04a; /* links on dark — the lime accent */
-  --link: #0f7d36; /* links on light (≈5:1) */
-  --badge: #3a8518; /* eyebrow / badge text — lime green (≈4.6:1) */
-  --leaf: #b5e48c; /* decorative glows */
-  --lime-glow: #c5f04a; /* signature accent on dark ("forest night") */
-  --lime: #8cc63f; /* gradient start */
-  --green: #22a045; /* gradient end */
-
-  --black: #061a10; /* deep forest night */
-  --on-black: #f1f9ec;
-  --on-black-muted: #a6bd9c;
-
-  --nav: rgb(11 31 20 / 80%);
-  --dark-control-ink: var(--ink);
-  --dark-control-hover: #d4f76d;
-  --photo-surface: radial-gradient(110% 85% at 88% 8%, #d4efb8 0, transparent 55%),
-    radial-gradient(90% 80% at 8% 100%, #e6f6d6 0, transparent 60%),
-    linear-gradient(160deg, #f7fcf2, #e8f5dc);
-  --photo-raised: radial-gradient(110% 85% at 85% 10%, #c6e8a0 0, transparent 55%),
-    radial-gradient(90% 80% at 10% 100%, #dcf0c8 0, transparent 60%),
-    linear-gradient(160deg, #f1f9e9, #dfefd0);
-  --photo-dark-glow: #39b54a59;
-  --photo-dark-start: #0e3a1c;
-  --photo-dark-end: #06200f;
+  --canvas: #FFFFFF;
+  --surface: #EFF6F4;
+  --surface-raised: #DBEBE8;
+  --ink: #102D30;
+  --body: #213B3E;
+  --muted: #496669;
+  --faint: #5A7375;
+  --hairline: #C8DEDA;
+  --primary: #1D4A4F;
+  --primary-hover: #163B40;
+  --accent: #E8C79A;
+  --link: #1D4A4F;
+  --badge: #1D4A4F;
+  --leaf: #A2CBC6;
+  --lime-glow: var(--accent);
+  --lime: #3F7378;
+  --green: #1B4B50;
+  --black: #07191C;
+  --on-black: #E9F3F0;
+  --on-black-muted: #8DAAA6;
+  --nav: rgb(7 25 28 / 80%);
+  --dark-control-ink: var(--black);
+  --dark-control-hover: #F0D4AE;
+  --dark-surface: #0E2A2E;
+  --dark-surface-raised: #143439;
+  --photo-surface: radial-gradient(110% 85% at 88% 8%, #A2CBC6 0, transparent 55%),
+    radial-gradient(90% 80% at 8% 100%, #D1E5E1 0, transparent 60%),
+    linear-gradient(160deg, var(--canvas), var(--surface));
+  --photo-raised: radial-gradient(110% 85% at 85% 10%, #A2CBC6, transparent 65%), var(--surface-raised);
+  --photo-dark-glow: #3F737859;
+  --photo-dark-start: #1B4B50;
+  --photo-dark-end: #0B2A2E;
 }
 
 @theme inline {

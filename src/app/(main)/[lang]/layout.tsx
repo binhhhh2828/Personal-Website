@@ -38,7 +38,7 @@ export default async function MainLayout({ children, params }: LayoutProps<"/[la
   return (
     <Document lang={localeLabels[lang].tag} skipLabel={t.skip}>
       <GlobalNav from="main" lang={lang} sticky />
-      <main id="main" data-personal-site className="flex-1">
+      <main id="main" className="flex-1">
         {children}
       </main>
       <SiteFooter from="main" lang={lang} />
